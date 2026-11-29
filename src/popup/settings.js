@@ -138,6 +138,10 @@
       $("reader-enabled").checked = s.reader.enabled;
       $("reader-pages").value = s.reader.pages;
       $("reader-every").value = String(s.reader.everyMinutes);
+      $("notify-watches").checked = s.notify.watches;
+      $("notify-deals").checked = s.notify.deals;
+      $("notify-share").value = Math.round(s.notify.minShare * 100);
+      $("notify-near").checked = s.notify.nearOnly;
       const ids = BR.settings.readerSections(s);
       $("reader-sections").textContent = BR.t("options_reader_sections", {
         sections: ids.map(BR.categories.label).join(", "),
@@ -153,6 +157,25 @@
       BR.hostAccess().then((ok) => { if (!ok) box.checked = false; }, () => { box.checked = false; });
     });
 
+    /* Notifications: the permission is asked for on the click that switches
+     * them on, like host access above. Saying no leaves them off. */
+    const NOTIFY = { permissions: ["notifications"] };
+    for (const id of ["notify-watches", "notify-deals"]) {
+      $(id).addEventListener("change", () => {
+        const box = $(id);
+        if (!box.checked) return;
+        api.permissions.request(NOTIFY).then((ok) => { if (!ok) box.checked = false; }, () => { box.checked = false; });
+      });
+    }
+    $("notify-test").addEventListener("click", () => {
+      api.permissions.request(NOTIFY).then((ok) => {
+        if (!ok) { $("notify-status").textContent = BR.t("options_notify_denied"); return; }
+        api.runtime.sendMessage({ type: "br-notify-test" }).then(
+          () => { $("notify-status").textContent = BR.t("options_notify_sent"); },
+          () => { $("notify-status").textContent = BR.t("options_notify_denied"); });
+      }, () => {});
+    });
+
     function readReading(settings) {
       const C = BR.config;
       const psc = $("home-psc").value.replace(/\s/g, "");
@@ -164,6 +187,12 @@
         enabled: $("reader-enabled").checked,
         pages: clamp(Number($("reader-pages").value), 1, C.READER_MAX_PAGES, C.READER.pages),
         everyMinutes: Number($("reader-every").value) || C.READER.everyMinutes
+      };
+      settings.notify = {
+        watches: $("notify-watches").checked,
+        deals: $("notify-deals").checked,
+        minShare: clamp(Number($("notify-share").value), 5, 69, C.NOTIFY.minShare * 100) / 100,
+        nearOnly: $("notify-near").checked
       };
     }
 

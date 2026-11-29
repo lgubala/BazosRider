@@ -27,7 +27,7 @@
  * State, in storage.local "reader":
  *   { queue: [{ category, url, left, max }] | null,
  *     frontier: { category: newest listing id read },
- *     run: { startedAt, total, pages, listings, fresh } | null,
+ *     run: { startedAt, total, pages, listings, fresh, freshIds } | null,
  *     lastRun, lastResult: { pages, listings, fresh, error }, pausedUntil }
  */
 (function (BR) {
@@ -98,16 +98,16 @@
     return ids.length ? ids[Math.floor(ids.length / 2)] : 0;
   }
 
-  /** Records one page's listings in the history; returns how many were new. */
+  /** Records one page's listings in the history; returns the ids that were new. */
   async function record(listings) {
-    if (!listings.length) return 0;
+    if (!listings.length) return [];
     const { history } = await BR.store.load();
     const fresh = new Set(listings.filter((l) => l.id && !history[l.id]).map((l) => l.id));
     const now = new Date();
     BR.history.record(history, listings, now);
     BR.history.prune(history, now);
     await BR.store.saveHistory(history);
-    return [...fresh].filter((id) => history[id]).length;
+    return [...fresh].filter((id) => history[id]);
   }
 
   let busy = false;
@@ -144,7 +144,10 @@
             const listings = BR.parse.listings(doc).map((l) => ({ ...l, element: null }));
             run.pages++;
             run.listings += listings.length;
-            run.fresh += await record(listings);
+            const fresh = await record(listings);
+            run.fresh += fresh.length;
+            /* For the notifications at the end (background/notify.js). */
+            run.freshIds = (run.freshIds || []).concat(fresh);
             item.left--;
             item.max = Math.max(item.max || 0, ...listings.map(idNumber));
             item.url = BR.parse.nextPageUrl(doc);
@@ -179,6 +182,7 @@
         }
         await saveState(next);
         state = next;
+        if (!next.queue && BR.notify) await BR.notify.afterRun(run.freshIds || []);
       }
       if (!state.queue) api.alarms.clear(TICK);
     } catch (e) {

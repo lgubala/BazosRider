@@ -73,6 +73,8 @@ Firefox/        GENERATED, committed. Never edit it.
 | Change background reading | `src/background/reader.js`, `READER*` in `config.js` |
 | Change which URLs may be read | `config.js` → `DISALLOWED_URL_PARTS` (from Bazoš's robots.txt) |
 | Change how watchdogs match | `src/core/watches.js` |
+| Change what is notified | `src/background/notify.js`, `NOTIFY*` in `config.js` |
+| Change what syncs | `src/core/storage.js`, `LOCAL_ONLY` in `core/settings.js` |
 | Rebuild the postal code table | `node scripts/make-psc.mjs SK.txt` (GeoNames dump) |
 | The look | `src/ui/base.css`, `src/popup/popup.css` |
 

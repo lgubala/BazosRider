@@ -34,6 +34,13 @@ each.
 the popup's *Strážcovia* shows the 5 cheapest near you, or in all of Slovakia
 (the header switch decides), with the median of everything it found.
 
+**Notifications.** After background reading, Firefox can tell you about new
+watchdog finds and new deals of 40 % or more, near you or anywhere; a click
+opens the listing. Off until you switch it on.
+
+**Settings on all your computers** through Firefox Sync: filters, watchdogs,
+location and products. Price history stays on each computer.
+
 **Near you or all of Slovakia.** Enter your postal code once; every listing
 shows its town and distance ("Zvolen · 17 km"), and the header switch *V okolí
 25 km / Celé Slovensko* filters every list.

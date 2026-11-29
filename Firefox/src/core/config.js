@@ -94,6 +94,14 @@
     READER_DELAY_MS: 1500,
     READER_PAUSE_HOURS: 24,   // after Bazoš answers with an error
 
+    /* Notifications after background reading (background/notify.js): new
+     * watchdog finds, and new deals of at least minShare. Off by default. */
+    NOTIFY: { watches: false, deals: false, minShare: 0.4, nearOnly: false },
+    NOTIFY_MAX: 3,            // single notifications per reading; the rest in one summary
+
+    /* storage.sync allows 8 KB per item; settings are split into pieces. */
+    SYNC_PIECE: 7000,
+
     /* robots.txt (checked November 2026) disallows these in any URL. Neither
      * the background reader nor the scan button reads a page that has one. */
     DISALLOWED_URL_PARTS: ["search.php", "hledat=", "hlokalita=", "humkreis", "order=", "cenaod=",

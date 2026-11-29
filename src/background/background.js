@@ -6,10 +6,13 @@
  *      icon for that tab only. The content script sends it after every
  *      redraw; Firefox clears a tab's number by itself when it navigates.
  *   2. Background reading (background/reader.js): its alarms, and the
- *      popup's "Obnoviť teraz" / "Zastaviť" buttons.
+ *      popup's "Prečítať teraz" / "Zastaviť" buttons.
+ *   3. Settings from your other computers (core/storage.js): pulled at
+ *      start and whenever Firefox Sync brings a change.
+ *   4. The popup's "Vyskúšať" notification (background/notify.js).
  *
  * Messages: { type: "br-deals", count }, { type: "br-reader-now" },
- * { type: "br-reader-stop" }.
+ * { type: "br-reader-stop" }, { type: "br-notify-test" }.
  */
 (function (BR) {
   "use strict";
@@ -35,6 +38,7 @@
     if (msg.type === "br-deals" && sender.tab) { showCount(sender.tab.id, msg.count); return undefined; }
     if (msg.type === "br-reader-now") return BR.reader.start("manual");
     if (msg.type === "br-reader-stop") return BR.reader.stop();
+    if (msg.type === "br-notify-test") return BR.notify.test();
     return undefined;
   });
 
@@ -45,12 +49,14 @@
 
   /* Re-plan whenever the reading settings change (the popup saved them). */
   api.storage.onChanged.addListener((changes, area) => {
+    if (area === "sync") { if (changes.sync) BR.store.pull(); return; }
     if (area !== "local" || !changes.settings) return;
     const before = JSON.stringify((changes.settings.oldValue || {}).reader || null);
     const after = JSON.stringify((changes.settings.newValue || {}).reader || null);
     if (before !== after) BR.reader.schedule();
   });
 
-  api.runtime.onStartup.addListener(() => BR.reader.schedule());
-  api.runtime.onInstalled.addListener(() => BR.reader.schedule());
+  const start = () => BR.store.pull().then(() => BR.reader.schedule());
+  api.runtime.onStartup.addListener(start);
+  api.runtime.onInstalled.addListener(start);
 })(globalThis.BR);

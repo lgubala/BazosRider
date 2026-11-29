@@ -7,6 +7,20 @@ _Last updated: 25 November 2026_
 Bazoš Rider does not collect, transmit, or sell any data. There is no server,
 no account and no analytics. Everything happens in your own browser.
 
+## Firefox Sync
+
+Your settings (not the price history, not background reading's state) are
+also kept in Firefox's `storage.sync`. If you are signed in to Firefox Sync
+with add-ons syncing, Firefox carries them, end-to-end encrypted, to your
+other computers. Nothing goes anywhere else, and if you do not use Firefox
+Sync they stay on this computer.
+
+## Notifications
+
+If you switch them on, background reading shows Firefox notifications on
+your computer about listings it found. They are made in your browser from
+your own history; nothing is sent anywhere.
+
 ## Network requests
 
 Only to bazos.sk, and only in two cases:

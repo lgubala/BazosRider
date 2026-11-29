@@ -89,6 +89,19 @@
     </section>
 
     <section class="card">
+      <h2 data-i18n="options_notify"></h2>
+      <p class="hint" data-i18n="options_notify_hint"></p>
+      <label class="line"><input id="notify-watches" type="checkbox"> <span data-i18n="options_notify_watches"></span></label>
+      <label class="line"><input id="notify-deals" type="checkbox"> <span data-i18n="options_notify_deals"></span>
+        <input id="notify-share" type="number" min="5" max="69"> %</label>
+      <label class="line"><input id="notify-near" type="checkbox"> <span data-i18n="options_notify_near"></span></label>
+      <div class="buttons">
+        <button id="notify-test" type="button" class="small" data-i18n="options_notify_test"></button>
+        <span id="notify-status" class="hint" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card">
       <h2 data-i18n="options_products"></h2>
       <p class="hint" data-i18n="options_products_hint"></p>
       <textarea id="products" rows="4" data-i18n-placeholder="options_products_placeholder"></textarea>
@@ -126,6 +139,11 @@
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
       <p class="hint" id="backup-status" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="options_sync"></h2>
+      <p class="hint" data-i18n="options_sync_hint"></p>
     </section>
 
     <footer class="hint">

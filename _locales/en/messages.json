@@ -498,7 +498,7 @@
     "message": "Watchdogs"
   },
   "options_watches_hint": {
-    "message": "What you are looking for. Every word must be in the listing title, whatever the diacritics and endings. The popup shows the 5 cheapest nearby and the 5 cheapest in all of Slovakia."
+    "message": "What you are looking for. Every word must be in the listing title, whatever the diacritics and endings. The popup shows the cheapest ones, near you or in all of Slovakia as the switch at the top says."
   },
   "options_watch_add": {
     "message": "+ Add a watchdog"
@@ -594,5 +594,69 @@
   "tab_free": {
     "message": "Free",
     "description": "Short list name on a tab"
+  },
+  "options_notify": {
+    "message": "Notifications",
+    "description": "Settings card title"
+  },
+  "options_notify_hint": {
+    "message": "After each background reading Firefox tells you what is new: at most 3 notifications at once, the rest in one summary. A click opens the listing. Firefox asks for permission when you switch them on.",
+    "description": "Settings hint"
+  },
+  "options_notify_watches": {
+    "message": "New watchdog finds",
+    "description": "Checkbox"
+  },
+  "options_notify_deals": {
+    "message": "New deals at least",
+    "description": "Checkbox, followed by a number and %"
+  },
+  "options_notify_near": {
+    "message": "Only near me (My location)",
+    "description": "Checkbox"
+  },
+  "options_notify_test": {
+    "message": "Try it",
+    "description": "Button: shows a sample notification"
+  },
+  "options_notify_sent": {
+    "message": "Sent. If you see nothing, check the notification settings of your system.",
+    "description": "Status after test"
+  },
+  "options_notify_denied": {
+    "message": "Notifications are not allowed.",
+    "description": "Status"
+  },
+  "options_sync": {
+    "message": "On several computers",
+    "description": "Settings card title"
+  },
+  "options_sync_hint": {
+    "message": "Settings (filters, watchdogs, location, products, notifications) travel to your other computers through Firefox Sync, if you are signed in with Add-ons syncing. The last saved wins. Background reading and price history stay on each computer: reading needs to be on on one of them only.",
+    "description": "Settings hint"
+  },
+  "notify_watch": {
+    "message": "Watchdog “{name}”",
+    "description": "Notification title"
+  },
+  "notify_deal": {
+    "message": "Deal: {pct} % cheaper",
+    "description": "Notification title"
+  },
+  "notify_more_one": {
+    "message": "And {n} more. Click for the dashboard.",
+    "description": "Summary notification"
+  },
+  "notify_more_few": {
+    "message": "And {n} more. Click for the dashboard.",
+    "description": "Summary notification"
+  },
+  "notify_more_many": {
+    "message": "And {n} more. Click for the dashboard.",
+    "description": "Summary notification"
+  },
+  "notify_test_none": {
+    "message": "Notifications work. Nothing to tell you about yet.",
+    "description": "Test notification text"
   }
 }

@@ -55,6 +55,9 @@
       "popup/popup.js"
     ],
     "background": [
+      "geo/data.js",
+      "geo/geo.js",
+      "background/notify.js",
       "background/reader.js",
       "background/background.js"
     ]

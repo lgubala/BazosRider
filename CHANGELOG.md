@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.8.0
+
+- **Settings on all your computers.** Filters, watchdogs, location, products
+  and notifications travel through Firefox Sync (signed in, with Add-ons
+  syncing). The last saved wins. Background reading and the price history
+  stay per computer: switch reading on on one of them
+- **Notifications.** *Nastavenia → Upozornenia*: after each background
+  reading, Firefox tells you about new watchdog finds and new deals of at
+  least 40 % (your choice), optionally only near you. At most 3 at once, the
+  rest in one summary that opens the dashboard; a click opens the listing.
+  Off by default; Firefox asks for permission when you switch them on.
+  *Vyskúšať* shows one right away
+- The watchdog hint in the settings no longer promises both near and
+  nationwide lists
+
 ## 1.7.2
 
 - **Installs for good.** Signed by Mozilla (not listed on addons.mozilla.org):

@@ -34,6 +34,8 @@
     Promise.resolve(api.tabs.create({ url })).then(() => window.close(), () => window.open(url));
   });
 
+  /* Settings changed on another computer arrive through Firefox Sync. */
+  await BR.store.pull();
   const data = await BR.store.load();
 
   /* --- views --------------------------------------------------------------- */

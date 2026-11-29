@@ -130,6 +130,8 @@ function manifest(lists, ver) {
     /* alarms: background reading's schedule. Host access to bazos.sk: the
      * content script, and background reading's fetches. */
     permissions: ["storage", "unlimitedStorage", "alarms"],
+    /* Asked for only when the user switches notifications on (popup). */
+    optional_permissions: ["notifications"],
     host_permissions: MATCHES,
     background: { scripts: lists.background.map((f) => "src/" + f) },
     content_scripts: [{

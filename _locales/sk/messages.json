@@ -498,7 +498,7 @@
     "message": "Strážcovia"
   },
   "options_watches_hint": {
-    "message": "Čo hľadáš. Všetky slová musia byť v názve inzerátu, bez ohľadu na diakritiku a koncovky. Popup ukáže 5 najlacnejších v okolí a 5 na celom Slovensku."
+    "message": "Čo hľadáš. Všetky slová musia byť v názve inzerátu, bez ohľadu na diakritiku a koncovky. Popup ukáže najlacnejšie, v okolí alebo na celom Slovensku podľa prepínača hore."
   },
   "options_watch_add": {
     "message": "+ Pridať strážcu"
@@ -594,5 +594,69 @@
   "tab_free": {
     "message": "Zadarmo",
     "description": "Short list name on a tab"
+  },
+  "options_notify": {
+    "message": "Upozornenia",
+    "description": "Settings card title"
+  },
+  "options_notify_hint": {
+    "message": "Po každom čítaní na pozadí ti Firefox dá vedieť o tom, čo pribudlo: najviac 3 upozornenia naraz, zvyšok v jednom súhrne. Klik otvorí inzerát. Firefox sa pri zapnutí spýta na povolenie.",
+    "description": "Settings hint"
+  },
+  "options_notify_watches": {
+    "message": "Nové nálezy strážcov",
+    "description": "Checkbox"
+  },
+  "options_notify_deals": {
+    "message": "Nové dealy aspoň o",
+    "description": "Checkbox, followed by a number and %"
+  },
+  "options_notify_near": {
+    "message": "Len v okolí (podľa Mojej lokality)",
+    "description": "Checkbox"
+  },
+  "options_notify_test": {
+    "message": "Vyskúšať",
+    "description": "Button: shows a sample notification"
+  },
+  "options_notify_sent": {
+    "message": "Odoslané. Ak nič nevidíš, pozri nastavenia upozornení vo Windows.",
+    "description": "Status after test"
+  },
+  "options_notify_denied": {
+    "message": "Upozornenia nie sú povolené.",
+    "description": "Status"
+  },
+  "options_sync": {
+    "message": "Na viacerých počítačoch",
+    "description": "Settings card title"
+  },
+  "options_sync_hint": {
+    "message": "Nastavenia (filtre, strážcovia, lokalita, produkty, upozornenia) sa prenášajú cez Firefox Sync na tvoje ďalšie počítače, ak si prihlásený a v Sync máš zapnuté Doplnky. Platí to, čo bolo uložené naposledy. Čítanie na pozadí a história cien ostávajú na každom počítači zvlášť: čítanie stačí zapnúť na jednom.",
+    "description": "Settings hint"
+  },
+  "notify_watch": {
+    "message": "Strážca „{name}“",
+    "description": "Notification title"
+  },
+  "notify_deal": {
+    "message": "Deal: o {pct} % lacnejšie",
+    "description": "Notification title"
+  },
+  "notify_more_one": {
+    "message": "A ešte {n} ďalší. Klikni pre prehľad.",
+    "description": "Summary notification"
+  },
+  "notify_more_few": {
+    "message": "A ešte {n} ďalšie. Klikni pre prehľad.",
+    "description": "Summary notification"
+  },
+  "notify_more_many": {
+    "message": "A ešte {n} ďalších. Klikni pre prehľad.",
+    "description": "Summary notification"
+  },
+  "notify_test_none": {
+    "message": "Upozornenia fungujú. Zatiaľ nie je nič, o čom by som dal vedieť.",
+    "description": "Test notification text"
   }
 }

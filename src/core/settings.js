@@ -17,8 +17,14 @@
  *   scope: "all" | "near"                        the popup's V okolí / Celé Slovensko
  *   reader: { enabled, pages, everyMinutes }     background reading (background/)
  *   watches: [{ id, query, category, maxPrice }] the watchdogs ("Strážcovia")
+ *   notify: { watches, deals, minShare, nearOnly } notifications (background/notify.js)
  *   clearedAt: { [listId]: ISO time | null }     the popup's "Vyčistiť" buttons
+ *   updatedAt: ISO time                          last save, for sync (core/storage.js)
  * }
+ *
+ * Everything but LOCAL_ONLY is synced between your computers through Firefox
+ * Sync. Background reading stays per computer: one is enough to read Bazoš,
+ * and three reading the same pages would only load Bazoš three times.
  */
 (function (BR) {
   "use strict";
@@ -28,6 +34,8 @@
    * loose once. Choosing strict again sticks. */
   const SCHEMA = 2;
   const C = BR.config;
+
+  const LOCAL_ONLY = ["reader", "clearedAt"];
 
   const plain = (v) => v && typeof v === "object" && !Array.isArray(v);
   const copy = (v) => JSON.parse(JSON.stringify(v));
@@ -52,7 +60,9 @@
       scope: "all",
       reader: { ...C.READER },
       watches: [],
-      clearedAt: {}
+      notify: { ...C.NOTIFY },
+      clearedAt: {},
+      updatedAt: null
     };
   }
 
@@ -111,7 +121,17 @@
       };
     }
     if (Array.isArray(raw.watches)) out.watches = raw.watches.map(watch).filter(Boolean);
+    if (plain(raw.notify)) {
+      const n = raw.notify;
+      out.notify = {
+        watches: !!n.watches,
+        deals: !!n.deals,
+        minShare: Number.isFinite(n.minShare) ? Math.min(0.69, Math.max(0.05, n.minShare)) : C.NOTIFY.minShare,
+        nearOnly: !!n.nearOnly
+      };
+    }
     if (plain(raw.clearedAt)) out.clearedAt = { ...raw.clearedAt };
+    if (typeof raw.updatedAt === "string") out.updatedAt = raw.updatedAt;
     return out;
   }
 
@@ -125,5 +145,5 @@
     return ids;
   }
 
-  BR.settings = { SCHEMA, defaults, normalize, watch, readerSections };
+  BR.settings = { SCHEMA, LOCAL_ONLY, defaults, normalize, watch, readerSections };
 })(globalThis.BR);
