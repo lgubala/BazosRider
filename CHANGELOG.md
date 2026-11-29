@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.2
+
+- **Installs for good.** Signed by Mozilla (not listed on addons.mozilla.org):
+  install the `.xpi` from the GitHub release once, and Firefox keeps it
+  across restarts and updates it by itself (`updates.json`). See
+  RELEASING.md
+
 ## 1.7.1
 
 - **Everything in sight at once.** The dashboard fits the window: four cards

@@ -119,7 +119,10 @@ function manifest(lists, ver) {
       gecko: {
         id: "bazosrider@lgubala.github.io",
         strict_min_version: "142.0",
-        data_collection_permissions: { required: ["none"] }
+        data_collection_permissions: { required: ["none"] },
+        /* Self-distributed (signed on AMO, not listed there): Firefox checks
+         * this file for new versions, see updates.json and RELEASING.md. */
+        update_url: "https://raw.githubusercontent.com/lgubala/BazosRider/main/updates.json"
       },
       gecko_android: { strict_min_version: "142.0" }
     },

@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "bazosrider@lgubala.github.io": {
+      "updates": [
+        {
+          "version": "1.7.2",
+          "update_link": "https://github.com/lgubala/BazosRider/releases/download/v1.7.2/bazos-rider-1.7.2.xpi"
+        }
+      ]
+    }
+  }
+}

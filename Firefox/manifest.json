@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bazoš Rider",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "__MSG_extDescription__",
   "default_locale": "sk",
   "homepage_url": "https://github.com/lgubala/BazosRider",
@@ -13,7 +13,8 @@
         "required": [
           "none"
         ]
-      }
+      },
+      "update_url": "https://raw.githubusercontent.com/lgubala/BazosRider/main/updates.json"
     },
     "gecko_android": {
       "strict_min_version": "142.0"
