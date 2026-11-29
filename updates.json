@@ -5,6 +5,10 @@
         {
           "version": "1.7.2",
           "update_link": "https://github.com/lgubala/BazosRider/releases/download/v1.7.2/bazos-rider-1.7.2.xpi"
+        },
+        {
+          "version": "1.8.0",
+          "update_link": "https://github.com/lgubala/BazosRider/releases/download/v1.8.0/bazos-rider-1.8.0.xpi"
         }
       ]
     }
