@@ -21,7 +21,7 @@ All of it happens in your browser, from pages you open yourself.
 
 **Reads Bazoš for you, if you let it.** Switch on *Nastavenia → Čítanie
 Bazoša na pozadí* and Bazoš Rider reads the newest pages of every section you
-have not hidden, every 3 hours (one page every 1.5 seconds, section pages only, and after the first time only what is new).
+have not hidden, every 30 minutes by default, 15 min to 24 h (one page every 1.5 seconds, section pages only, and after the first time only what is new).
 Open the popup and today's deals are there, without browsing Bazoš.
 *Prečítať teraz* reads at once.
 

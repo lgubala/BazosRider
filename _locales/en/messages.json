@@ -438,7 +438,10 @@
     "message": "Set your postal code first (Settings → My location)."
   },
   "reader_on": {
-    "message": "Background reading: on, every {every} h"
+    "message": "Background reading: on, every {every}"
+  },
+  "reader_next": {
+    "message": "next at {when}"
   },
   "reader_off": {
     "message": "Background reading: off (switch it on in Settings)"

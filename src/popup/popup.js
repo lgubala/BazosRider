@@ -251,8 +251,18 @@
         when: when(st.lastRun), pages: res.pages || 0, fresh: (res.fresh || 0).toLocaleString(BR.lang)
       }));
     }
-    line.append(r.enabled ? BR.t("reader_on", { every: r.everyMinutes / 60 }) : BR.t("reader_off"));
+    const every = r.everyMinutes < 60 ? r.everyMinutes + " min" : r.everyMinutes / 60 + " h";
+    line.append(r.enabled ? BR.t("reader_on", { every }) : BR.t("reader_off"));
     if (parts.length) line.append(" · " + parts.join(" · "));
+    const alarm = r.enabled && api.alarms ? await api.alarms.get("br-reader").catch(() => null) : null;
+    if (alarm) {
+      /* The alarm fires on time, but skips if the last reading is younger
+       * than the interval (reader.js start), so the next real one is the
+       * later of the two. */
+      const due = Math.max(alarm.scheduledTime,
+        st.lastRun ? Date.parse(st.lastRun) + r.everyMinutes * 60000 * 0.9 : 0);
+      line.append(" · " + BR.t("reader_next", { when: when(new Date(due).toISOString()) }));
+    }
     if (st.lastResult && st.lastResult.error) {
       line.append(h("span", { class: "bad" }, BR.t("reader_error", { error: st.lastResult.error })));
     }

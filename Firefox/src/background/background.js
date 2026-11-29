@@ -58,7 +58,9 @@
     if (before !== after) BR.reader.schedule();
   });
 
-  const start = () => BR.store.pull().then(() => BR.reader.schedule());
+  const start = () => BR.store.pull().then(() => BR.reader.schedule()).then(() => BR.reader.resume());
   api.runtime.onStartup.addListener(start);
   api.runtime.onInstalled.addListener(start);
+  /* Every wake of this page, whatever woke it: reading's alarm is in place. */
+  BR.reader.ensure().catch((e) => console.error("[bazos-rider] reader", e));
 })(globalThis.BR);

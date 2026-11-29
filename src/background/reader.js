@@ -9,7 +9,7 @@
  *     hledat=, hlokalita= ...) are refused, see config DISALLOWED_URL_PARTS
  *   - only sections you have not hidden, plus your watchdogs' sections
  *   - at most settings.reader.pages pages per section, one request every
- *     READER_DELAY_MS, every settings.reader.everyMinutes
+ *     READER_DELAY_MS, every settings.reader.everyMinutes (15 min to 24 h)
  *   - if Bazoš answers 403, 429 or 5xx, nothing more for READER_PAUSE_HOURS
  *   - off until the user switches it on
  *
@@ -50,7 +50,7 @@
   const sections = BR.settings.readerSections;
 
   async function fetchPage(url) {
-    const res = await fetch(url, { credentials: "omit" });
+    const res = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(C.READER_TIMEOUT_MS) });
     if (!res.ok) {
       const e = new Error("HTTP " + res.status);
       e.status = res.status;
@@ -69,7 +69,14 @@
     const settings = await BR.store.loadSettings();
     const state = await loadState();
     const now = Date.now();
-    if (state.queue && state.queue.length) return { started: false, why: "running" };
+    if (state.queue && state.queue.length) {
+      /* A run Firefox cut off (closed mid-run, the tick alarm gone with it)
+       * would otherwise block every later one: carry it on. */
+      const saved = state.savedAt ? Date.parse(state.savedAt) : 0;
+      if (now - saved < C.READER_STALE_MS) return { started: false, why: "running" };
+      resume();
+      return { started: true, why: "resumed" };
+    }
     if (state.pausedUntil && now < Date.parse(state.pausedUntil)) return { started: false, why: "paused" };
     if (reason === "alarm") {
       if (!settings.reader.enabled) return { started: false, why: "off" };
@@ -82,6 +89,7 @@
     await saveState({
       ...state,
       queue,
+      savedAt: new Date(now).toISOString(),
       run: { startedAt: new Date(now).toISOString(), total: queue.length * settings.reader.pages,
              pages: 0, listings: 0, fresh: 0 }
     });
@@ -171,7 +179,7 @@
         /* Stopped from the popup while this page loaded: its listings are
          * recorded, the stop stands. */
         if (!(await loadState()).queue) break;
-        const next = { ...state, queue, run, frontier };
+        const next = { ...state, queue, run, frontier, savedAt: new Date().toISOString() };
         if (!queue.length) {
           next.queue = null;
           next.run = null;
@@ -198,6 +206,24 @@
     await api.alarms.clear("br-reader");
     if (!settings.reader.enabled) return;
     api.alarms.create("br-reader", { delayInMinutes: 1, periodInMinutes: settings.reader.everyMinutes });
+  }
+
+  /** Carries on a run left in storage (the page was stopped, Firefox restarted). */
+  async function resume() {
+    const state = await loadState();
+    if (!state.queue || !state.queue.length) return;
+    api.alarms.create(TICK, { periodInMinutes: 0.5 });
+    tick();
+  }
+
+  /** On every wake of the background page: the periodic alarm exists when
+   * reading is on (Firefox does not keep alarms over a restart), and a
+   * cut-off run carries on. Cheap; leaves an existing alarm alone. */
+  async function ensure() {
+    const settings = await BR.store.loadSettings();
+    if (settings.reader.enabled && !(await api.alarms.get("br-reader"))) await schedule();
+    const state = await loadState();
+    if (state.queue && state.queue.length && !(await api.alarms.get(TICK))) resume();
   }
 
   /** Stops a run in progress; what was read so far is already recorded. */
@@ -236,5 +262,5 @@
     return now ? start("manual") : { started: false, why: "enabled" };
   }
 
-  BR.reader = { KEY, TICK, start, tick, stop, schedule, sections, readable, want };
+  BR.reader = { KEY, TICK, start, tick, stop, schedule, ensure, resume, sections, readable, want };
 })(globalThis.BR);

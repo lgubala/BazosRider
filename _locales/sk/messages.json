@@ -438,7 +438,10 @@
     "message": "Najprv zadaj svoje PSČ v nastaveniach (Moja lokalita)."
   },
   "reader_on": {
-    "message": "Čítanie na pozadí: zapnuté, každé {every} h"
+    "message": "Čítanie na pozadí: zapnuté, každých {every}"
+  },
+  "reader_next": {
+    "message": "ďalšie o {when}"
   },
   "reader_off": {
     "message": "Čítanie na pozadí: vypnuté (zapni v nastaveniach)"

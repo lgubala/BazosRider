@@ -88,10 +88,12 @@
      * Off until the user switches it on. Reads only section pages
      * ("mobil.bazos.sk/", "/40/", ...), which Bazoš's robots.txt allows,
      * never search URLs. Slow on purpose: one page every READER_DELAY_MS. */
-    READER: { enabled: false, pages: 3, everyMinutes: 180 },
+    READER: { enabled: false, pages: 3, everyMinutes: 30 },
     READER_MAX_PAGES: 20,
-    READER_MIN_MINUTES: 60,
+    READER_MIN_MINUTES: 15,
     READER_DELAY_MS: 1500,
+    READER_TIMEOUT_MS: 30000, // one page; a hung request would block the run
+    READER_STALE_MS: 120000,  // a run not saved for this long was cut off (Firefox closed)
     READER_PAUSE_HOURS: 24,   // after Bazoš answers with an error
 
     /* Notifications after background reading (background/notify.js): new

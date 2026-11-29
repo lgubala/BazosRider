@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.8.2
+
+- **Fixed: background reading could stop for good.** If Firefox closed (or
+  stopped the background page) in the middle of a reading, the half-done
+  reading stayed in storage and every later one was refused as "already
+  running". A reading not saved for 2 minutes is now carried on, at start
+  and whenever the background page wakes
+- Firefox does not keep alarms over a restart: the background page now
+  checks on every wake that the reading alarm exists
+- A page that never answers times out after 30 s instead of blocking the run
+- Read every 15 or 30 minutes (new default 30 min; 1 h to 24 h as before).
+  After the first reading only new listings are fetched, usually 1 page per
+  section
+- The popup shows when the next reading is due
+
 ## 1.8.1
 
 - **Fixed: Vyskúšať showed nothing, and ticking a notification box did not
