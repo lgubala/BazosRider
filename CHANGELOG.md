@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.1
+
+- **Fixed: Vyskúšať showed nothing, and ticking a notification box did not
+  stick.** Firefox's permission prompt closes the popup, and what the popup
+  was going to do after "Allow" went with it. The background page now waits
+  for the answer and does it: saves the switch, shows the test notification
+- The same for background reading: ticking *zapnuté* and *Prečítať teraz*
+  now work even when the access prompt closes the popup
+- If the test notification fails, the popup says why
+
 ## 1.8.0
 
 - **Settings on all your computers.** Filters, watchdogs, location, products

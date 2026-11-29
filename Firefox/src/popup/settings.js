@@ -150,30 +150,48 @@
     }
 
     /* Host access is asked for on the click that switches reading on: the
-     * only moment Firefox lets an add-on ask. Saying no leaves it off. */
+     * only moment Firefox lets an add-on ask. Its prompt closes this popup,
+     * so the background page switches reading on once access is granted
+     * (reader.js want). Saying no leaves it off. */
     $("reader-enabled").addEventListener("change", () => {
       const box = $("reader-enabled");
       if (!box.checked) return;
+      api.runtime.sendMessage({ type: "br-reader-want", enable: true }).catch(() => {});
       BR.hostAccess().then((ok) => { if (!ok) box.checked = false; }, () => { box.checked = false; });
     });
 
-    /* Notifications: the permission is asked for on the click that switches
-     * them on, like host access above. Saying no leaves them off. */
+    /* Notifications need a permission, asked for on the click that wants
+     * them. Firefox's permission prompt closes this popup, and anything the
+     * popup meant to do after "Allow" dies with it. So the click first tells
+     * the background page what it wants (switch these on, show the test);
+     * the background page waits for the permission and does it, whether or
+     * not this popup is still open. */
     const NOTIFY = { permissions: ["notifications"] };
+    function readNotify() {
+      return {
+        watches: $("notify-watches").checked,
+        deals: $("notify-deals").checked,
+        minShare: clamp(Number($("notify-share").value), 5, 69, BR.config.NOTIFY.minShare * 100) / 100,
+        nearOnly: $("notify-near").checked
+      };
+    }
+    function want(message) {
+      api.runtime.sendMessage({ type: "br-notify-want", ...message }).then((r) => {
+        if (r && r.error) $("notify-status").textContent = BR.t("options_notify_failed", { error: r.error });
+        else if (message.test) $("notify-status").textContent = BR.t("options_notify_sent");
+      }, () => {});
+      api.permissions.request(NOTIFY).then((ok) => {
+        if (!ok) $("notify-status").textContent = BR.t("options_notify_denied");
+      }, () => {});
+    }
     for (const id of ["notify-watches", "notify-deals"]) {
       $(id).addEventListener("change", () => {
-        const box = $(id);
-        if (!box.checked) return;
-        api.permissions.request(NOTIFY).then((ok) => { if (!ok) box.checked = false; }, () => { box.checked = false; });
+        if ($(id).checked) want({ notify: readNotify() });
       });
     }
     $("notify-test").addEventListener("click", () => {
-      api.permissions.request(NOTIFY).then((ok) => {
-        if (!ok) { $("notify-status").textContent = BR.t("options_notify_denied"); return; }
-        api.runtime.sendMessage({ type: "br-notify-test" }).then(
-          () => { $("notify-status").textContent = BR.t("options_notify_sent"); },
-          () => { $("notify-status").textContent = BR.t("options_notify_denied"); });
-      }, () => {});
+      $("notify-status").textContent = "";
+      want({ test: true });
     });
 
     function readReading(settings) {
@@ -188,12 +206,7 @@
         pages: clamp(Number($("reader-pages").value), 1, C.READER_MAX_PAGES, C.READER.pages),
         everyMinutes: Number($("reader-every").value) || C.READER.everyMinutes
       };
-      settings.notify = {
-        watches: $("notify-watches").checked,
-        deals: $("notify-deals").checked,
-        minShare: clamp(Number($("notify-share").value), 5, 69, C.NOTIFY.minShare * 100) / 100,
-        nearOnly: $("notify-near").checked
-      };
+      settings.notify = readNotify();
     }
 
     /* --- history --------------------------------------------------------- */

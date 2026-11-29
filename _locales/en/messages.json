@@ -658,5 +658,9 @@
   "notify_test_none": {
     "message": "Notifications work. Nothing to tell you about yet.",
     "description": "Test notification text"
+  },
+  "options_notify_failed": {
+    "message": "Failed: {error}",
+    "description": "Status"
   }
 }

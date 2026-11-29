@@ -226,11 +226,11 @@
     return h("button", { type: "button", class: "small", onclick }, BR.t(key));
   }
 
+  /* Firefox's permission prompt closes this popup, so the background page is
+   * told first and starts reading once access is granted (reader.js want). */
   function runNow() {
-    /* Asking for host access must be the first thing the click does. */
-    BR.hostAccess().then((ok) => {
-      if (ok) api.runtime.sendMessage({ type: "br-reader-now" }).then(renderReader, () => {});
-    }, () => {});
+    api.runtime.sendMessage({ type: "br-reader-want", now: true }).then(renderReader, () => {});
+    BR.hostAccess().catch(() => {});
   }
 
   async function renderReader() {

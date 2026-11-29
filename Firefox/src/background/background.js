@@ -12,7 +12,8 @@
  *   4. The popup's "Vyskúšať" notification (background/notify.js).
  *
  * Messages: { type: "br-deals", count }, { type: "br-reader-now" },
- * { type: "br-reader-stop" }, { type: "br-notify-test" }.
+ * { type: "br-reader-want", enable, now },
+ * { type: "br-reader-stop" }, { type: "br-notify-want", notify, test }.
  */
 (function (BR) {
   "use strict";
@@ -38,7 +39,8 @@
     if (msg.type === "br-deals" && sender.tab) { showCount(sender.tab.id, msg.count); return undefined; }
     if (msg.type === "br-reader-now") return BR.reader.start("manual");
     if (msg.type === "br-reader-stop") return BR.reader.stop();
-    if (msg.type === "br-notify-test") return BR.notify.test();
+    if (msg.type === "br-reader-want") return BR.reader.want(msg);
+    if (msg.type === "br-notify-want") return BR.notify.want(msg);
     return undefined;
   });
 

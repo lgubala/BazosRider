@@ -212,5 +212,29 @@
     api.alarms.clear(TICK);
   }
 
-  BR.reader = { KEY, TICK, start, tick, stop, schedule, sections, readable };
+  const HOSTS = { origins: ["*://bazos.sk/*", "*://*.bazos.sk/*"] };
+
+  /** Resolves true once host access to bazos.sk is granted, false after ms. */
+  async function hostAccess(ms) {
+    if (await api.permissions.contains(HOSTS).catch(() => false)) return true;
+    return new Promise((resolve) => {
+      const done = (ok) => { clearTimeout(timer); api.permissions.onAdded.removeListener(added); resolve(ok); };
+      const added = () => api.permissions.contains(HOSTS).then((ok) => { if (ok) done(true); }, () => {});
+      const timer = setTimeout(() => done(false), ms);
+      api.permissions.onAdded.addListener(added);
+    });
+  }
+
+  /**
+   * The popup's clicks that need host access: switch reading on, read now.
+   * The popup asks for access right after sending this, and Firefox's prompt
+   * closes the popup, so this waits for the answer and does the rest.
+   */
+  async function want({ enable, now }) {
+    if (!(await hostAccess(180000))) return { started: false, why: "permission" };
+    if (enable) await BR.store.updateSettings((s) => { s.reader.enabled = true; });
+    return now ? start("manual") : { started: false, why: "enabled" };
+  }
+
+  BR.reader = { KEY, TICK, start, tick, stop, schedule, sections, readable, want };
 })(globalThis.BR);

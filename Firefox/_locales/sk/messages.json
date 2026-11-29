@@ -658,5 +658,9 @@
   "notify_test_none": {
     "message": "Upozornenia fungujú. Zatiaľ nie je nič, o čom by som dal vedieť.",
     "description": "Test notification text"
+  },
+  "options_notify_failed": {
+    "message": "Nepodarilo sa: {error}",
+    "description": "Status"
   }
 }

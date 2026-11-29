@@ -18,6 +18,10 @@
  *
  *   BR.notify.afterRun(freshIds)   called by reader.js when a reading ends
  *   BR.notify.test()               the popup's "Vyskúšať" button
+ *   BR.notify.want({ notify, test }) the popup's clicks: waits for the
+ *                                  permission, then saves `notify` and/or
+ *                                  shows the test. The popup may be gone by
+ *                                  then: Firefox's prompt closes it.
  */
 (function (BR) {
   "use strict";
@@ -97,9 +101,34 @@
     }
   }
 
+  /** Resolves true once the permission is granted, false after a while without. */
+  async function granted(ms) {
+    if (await allowed()) return true;
+    return new Promise((resolve) => {
+      const done = (ok) => { clearTimeout(timer); api.permissions.onAdded.removeListener(added); resolve(ok); };
+      const added = (p) => { if ((p.permissions || []).includes("notifications")) done(true); };
+      const timer = setTimeout(() => done(false), ms);
+      api.permissions.onAdded.addListener(added);
+    });
+  }
+
+  async function want({ notify, test: show }) {
+    try {
+      if (!(await granted(180000))) return { error: "permission" };
+      listen();
+      if (notify) await BR.store.updateSettings((s) => { s.notify = { ...s.notify, ...notify }; });
+      if (show) await test();
+      return { ok: true };
+    } catch (e) {
+      console.error("[bazos-rider] notify", e);
+      return { error: e.message || String(e) };
+    }
+  }
+
   /** Shows the best thing already known, as reading would. */
   async function test() {
     if (!(await allowed())) return { shown: 0, why: "permission" };
+    if (!api.notifications) throw new Error("notifications API missing, restart Firefox");
     const { settings, history } = await BR.store.load();
     const ctx = BR.context(history, { ...settings, notify: { ...settings.notify, watches: true, deals: true } }, new Date());
     const found = worth(Object.keys(history), ctx);
@@ -131,5 +160,5 @@
   listen();
   if (api.permissions && api.permissions.onAdded) api.permissions.onAdded.addListener(listen);
 
-  BR.notify = { afterRun, test, worth };
+  BR.notify = { afterRun, test, want, worth };
 })(globalThis.BR);
